@@ -1,0 +1,1 @@
+# Thi thử sát hạch ô tô – 600 câu\n\nĐề hạng B mô phỏng 30 câu/20 phút; điều kiện đạt mô phỏng từ 27/30 và không sai câu điểm liệt. Có luyện tập 600 câu và ôn 60 câu điểm liệt.\n\nNguồn dữ liệu số hóa tham khảo: https://github.com/takidang/hoclaixe. Bộ câu hỏi Cục CSGT áp dụng từ 01/06/2025. Kết quả chỉ lưu trên thiết bị, không thu thập tập trung.\n
