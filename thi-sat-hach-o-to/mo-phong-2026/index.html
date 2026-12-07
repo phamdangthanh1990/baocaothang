@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10243b"><title>Ôn tập tình huống giao thông ô tô 2026</title>
+<style>
+:root{--navy:#10243b;--blue:#1769aa;--bg:#f3f6fa;--ink:#172536;--muted:#617184;--green:#16834a;--red:#c83b3b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.hero{background:linear-gradient(130deg,#10243b,#174d79);color:white;padding:26px 18px 30px}.wrap{max-width:850px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}.hero h1{font-size:clamp(25px,5vw,38px);line-height:1.15;margin:8px 0}.hero p{margin:8px 0 0;color:#dbe9f6}.notice{background:#fff7e6;border:1px solid #f0d79e;color:#684b12;border-radius:12px;padding:12px 14px;margin:16px auto}.main{padding:16px}.panel{background:white;border:1px solid #e0e7ef;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 5px 20px #17324d0a}.muted{color:var(--muted);font-size:14px}.btn{border:0;border-radius:11px;padding:13px 16px;font-weight:700;font-size:15px;cursor:pointer;background:var(--blue);color:white}.btn.secondary{background:#eaf1f8;color:#17466c}.btn:disabled{opacity:.5}.row{display:flex;gap:10px;flex-wrap:wrap}.row .btn{flex:1}.stat{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px}.bar{height:8px;background:#e8eef5;border-radius:9px;overflow:hidden;margin:10px 0 18px}.bar span{display:block;height:100%;background:#2a8bce;width:0}.tag{display:inline-block;border-radius:99px;background:#eaf2fa;color:#1d5c8e;padding:4px 9px;font-size:12px;font-weight:700}.qtitle{font-size:21px;line-height:1.3;margin:10px 0 14px}.opts{display:grid;gap:10px}.opt{width:100%;text-align:left;background:white;border:1.5px solid #d8e1eb;border-radius:12px;padding:13px 14px;color:var(--ink);font-size:15px;cursor:pointer}.opt:disabled{cursor:default}.opt.correct{border-color:var(--green);background:#edf8f1}.opt.wrong{border-color:var(--red);background:#fff0f0}.feedback{margin-top:14px;padding:12px;border-radius:10px;background:#f0f5fa;font-size:14px}.feedback.good{background:#edf8f1;color:#17633a}.feedback.bad{background:#fff0f0;color:#922d2d}.hide{display:none!important}.footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}.bigscore{font-size:42px;font-weight:800;color:var(--navy)}a{color:#1c6da9}
+</style></head><body>
+<header class="hero"><div class="wrap"><div class="eyebrow">Ô tô • Học và tự kiểm tra</div><h1>Ôn tập tình huống giao thông 2026</h1><p>120 tình huống • Nhận diện nguy cơ • Chọn cách xử lý an toàn</p></div></header>
+<main class="main wrap">
+<div class="notice"><b>Lưu ý về quy định:</b> Từ 01/07/2026, bài thi mô phỏng trên máy tính đã được bỏ khỏi kỳ sát hạch cấp GPLX ô tô. Trang này là công cụ ôn tập tình huống theo nội dung đào tạo tại Phụ lục XXVIII, không phải bài thi sát hạch chính thức.</div>
+<section id="home" class="panel"><h2>Chọn cách ôn tập</h2><p class="muted">Bài kiểm tra đào tạo trong văn bản tham chiếu gồm 10 tình huống; mỗi tình huống đánh giá 4 nội dung, mỗi nội dung 0,25 điểm (tổng 10 điểm).</p><div class="row"><button class="btn" onclick="startExam()">Thi thử 10 tình huống</button><button class="btn secondary" onclick="startPractice()">Ôn tập 120 tình huống</button></div><p class="muted" style="margin-top:14px">Ở chế độ thi thử, hệ thống chọn ngẫu nhiên 10 tình huống. Mỗi tình huống có 4 câu hỏi trắc nghiệm: tên tình huống, dấu hiệu gián tiếp, dấu hiệu trực tiếp/diễn biến nguy hiểm và cách xử lý.</p></section>
+<section id="quiz" class="panel hide"><div class="stat"><span id="modeLabel"></span><span id="counter"></span></div><div class="bar"><span id="progress"></span></div><span class="tag" id="scenarioTag"></span><div class="qtitle" id="question"></div><div class="opts" id="options"></div><div id="feedback" class="feedback hide"></div><div class="row" style="margin-top:16px"><button id="next" class="btn" disabled onclick="nextQuestion()">Câu tiếp theo</button><button class="btn secondary" onclick="goHome()">Thoát</button></div></section>
+<section id="result" class="panel hide"><h2 id="resultTitle">Kết quả</h2><div class="bigscore" id="score"></div><p id="resultText"></p><div class="row"><button class="btn" onclick="startExam()">Thi thử lại</button><button class="btn secondary" onclick="startPractice()">Ôn 120 tình huống</button></div></section>
+<section class="panel"><b>Cách tính điểm tham khảo theo Phụ lục XXVIII</b><ul class="muted"><li>Nhận biết tên tình huống: 0,25 điểm.</li><li>Nhận biết dấu hiệu gián tiếp: 0,25 điểm.</li><li>Nhận biết dấu hiệu trực tiếp: 0,25 điểm.</li><li>Chọn phương án xử lý: 0,25 điểm.</li><li>Đạt yêu cầu kiểm tra nội dung mô phỏng đào tạo: từ 5,0/10 điểm.</li></ul></section>
+</main><div class="footer">Nguồn nội dung: Văn bản hợp nhất 27/VBHN-BXD năm 2026, Phụ lục XXVIII. Nội dung dùng để học tập, không thay thế hướng dẫn của cơ sở đào tạo.</div>
+<script>
+const raw = `
+1|Người đi bộ sau xe tải|Xe tải lớn phía trước che khuất hoàn toàn tầm nhìn bên phải|Người đi bộ bất ngờ bước ra từ sau xe tải|Chủ động rà phanh trước điểm khuất, giảm tốc sâu, giữ khoảng cách và nhường đường
+2|Người đi bộ qua dải phân cách|Khu vực có dải phân cách, thường có người băng qua không đúng nơi|Người đi bộ bước xuống phần đường xe chạy|Giảm tốc từ sớm, quan sát hướng di chuyển và dừng lại nếu họ tiếp tục
+3|Xe buýt dừng phía trước|Xe buýt đang dừng tại điểm đón trả khách|Xe phía trước phanh lại hoặc người có thể bước ra từ đầu xe buýt|Giữ khoảng cách rộng, giảm tốc và quan sát hai bên đầu xe buýt
+4|Xe con từ đường nhánh đi ra|Xuất hiện giao lộ hoặc đường nhánh nhỏ bên phải|Đầu xe con nhô ra, có xu hướng nhập vào đường chính|Nhả ga sớm, rà phanh nhẹ và sẵn sàng dừng
+5|Xe máy chuyển làn|Xe máy đi sát vạch phân làn, không giữ hướng ổn định|Xe máy bất ngờ đánh lái sang làn của bạn|Giảm tốc, giữ khoảng cách lệch sang phía an toàn
+6|Xe buýt vượt|Xe buýt phía sau tăng tốc, áp sát|Xe buýt lấn sang làn của bạn để vượt|Giảm tốc nhẹ tạo khoảng trống, giữ hướng lái ổn định và quan sát gương
+7|Người đi bộ phía trước|Khu vực đông dân cư, gần vạch qua đường|Có người chuẩn bị sang đường hoặc xe phía trước phanh|Hạ tốc độ, giữ khoảng cách và chuẩn bị dừng
+8|Xe đạp từ đường nhánh|Có lối nhỏ hoặc ngõ khuất bên đường|Xe đạp bất ngờ lao ra từ bên hông|Quan sát hai bên, giảm tốc sâu và giữ khoảng cách
+9|Xe con vượt phía trước|Xe phía trước chạy không ổn định, có xu hướng tăng tốc|Xe đó lấn sang làn đối diện để vượt|Không tăng tốc theo, giảm ga và giữ khoảng cách
+10|Xe con bên trái đi ra|Có giao cắt bên trái nhưng tầm nhìn hạn chế|Xe con tiến ra và có thể cắt ngang đầu xe|Giảm tốc, giữ chân phanh và sẵn sàng dừng
+11|Xe bê tông lấn làn|Xe tải lớn chiếm nhiều diện tích mặt đường|Xe bê tông lấn sang phần đường của bạn|Giảm tốc, ép xe về phía an toàn bên phải, tránh đi song song
+12|Xe con rẽ trái|Xe phía trước bật xi nhan trái|Xe bắt đầu đánh lái sang trái|Giữ khoảng cách lớn hơn, giảm tốc để tránh bị cắt đầu
+13|Xe đạp sang đường|Có người đi xe đạp gần mép đường|Xe đạp bắt đầu đi xuống lòng đường|Giảm tốc sớm, không bấm còi gấp, giữ khoảng cách
+14|Đường hẹp có xe đối diện|Đường hẹp, không đủ cho hai xe tránh nhau dễ dàng|Xe đối diện tiến vào đoạn hẹp cùng lúc|Giảm tốc về mức an toàn, chủ động nhường nếu cần
+15|Xe tải phanh gấp|Xe tải phía trước ở khoảng cách gần|Đèn phanh bật sáng đột ngột|Đạp phanh dứt khoát nhưng êm, giữ khoảng cách
+16|Xe từ nhánh trái đi ra|Có giao lộ bên trái, tầm nhìn bị che|Xe từ bên trái tiến gần ra đường chính|Giảm tốc, quan sát sâu vào giao lộ và sẵn sàng dừng
+17|Xe buýt vượt sai|Xe buýt phía sau tăng tốc bất thường|Xe buýt lấn làn vượt trong điều kiện không an toàn|Giảm tốc để tránh đối đầu, giữ hướng xe ổn định
+18|Xe mở cửa ven đường|Có xe đỗ sát lề phải|Cửa xe bất ngờ mở ra|Giữ khoảng cách rộng với xe đỗ, giảm tốc khi đi sát
+19|Xe mở cửa phía ngược chiều|Xe đỗ bên kia đường, có dấu hiệu hoạt động|Ánh đèn hoặc chuyển động bất thường từ xe đó|Quan sát cả hai phía, giảm tốc phòng cửa mở hoặc người băng qua
+20|Xe mở cửa trong khu đông|Nhiều xe đỗ hai bên đường|Một xe mở cửa đột ngột|Đi chậm đều, giữ khoảng cách hai bên và sẵn sàng phanh
+21|Xe phía trước lùi|Xe phía trước dừng lâu bất thường|Đèn lùi bật và xe bắt đầu di chuyển ngược|Dừng ở khoảng cách an toàn, không áp sát
+22|Xe 16 chỗ từ nhánh|Có xe lớn chờ tại giao lộ|Xe bắt đầu tiến ra chiếm làn|Giảm tốc sớm, sẵn sàng nhường
+23|Xe tải dừng che khuất|Xe tải dừng giữa đường gây khuất tầm nhìn|Xe khác lấn làn để tránh|Không vượt ngay, giảm tốc và quan sát
+24|Xe môi trường dừng|Xe chuyên dụng đang hoạt động trên đường|Xe phía sau phải chuyển làn|Giảm tốc và giữ khoảng cách
+25|Xe buýt xin đường|Xe buýt bật tín hiệu xin chuyển làn|Xe bắt đầu di chuyển sang làn bạn|Chủ động giảm tốc để tạo khoảng trống
+26|Đường đang thi công|Có biển báo công trường từ xa|Xuất hiện vật cản hoặc công nhân làm việc|Giảm tốc sâu, đi đúng làn tạm và chú ý người điều tiết
+27|Đèn đỏ chuyển xanh|Đang dừng tại giao lộ|Đèn tín hiệu chuyển sang xanh|Quan sát hai bên rồi mới đi theo đúng quy định
+28|Đường trơn trượt|Có biển cảnh báo, mặt đường bóng|Xe trước có dấu hiệu trượt hoặc phanh|Giảm ga sớm, tránh phanh gấp và tăng khoảng cách
+29|Đường nhiều ổ gà|Mặt đường xấu, lồi lõm|Xe phía trước giảm tốc hoặc né|Hạ tốc độ, đi ổn định, tránh đánh lái gấp
+30|Bò đứng giữa đường|Khu vực nông thôn ít rào chắn|Động vật đứng trên phần đường|Giảm tốc sâu, bấm còi nhẹ nếu cần cảnh báo
+31|Bò di chuyển qua đường|Có đàn vật nuôi gần đường|Con vật bắt đầu băng qua|Dừng hoặc đi rất chậm, không tăng tốc ép qua
+32|Trẻ em sang đường|Gần trường học, khu dân cư|Trẻ bước xuống đường không quan sát|Giảm tốc sớm, sẵn sàng dừng và nhường đường
+33|Trẻ em chơi gần đường|Có trẻ chơi ở lề đường|Trẻ chạy bất ngờ ra|Đi rất chậm, giữ chân phanh để xử lý
+34|Xe khách vượt|Xe khách phía sau tăng tốc|Xe khách lấn làn để vượt|Giảm tốc nhẹ, giữ ổn định để xe vượt an toàn
+35|Xe khách tránh xe khác|Xe khách phía trước di chuyển bất thường|Xe khách đánh lái sang làn khác|Giảm tốc và tăng khoảng cách để tránh bị ép
+36|Xe máy từ ngõ đi ra|Có nhiều ngõ nhỏ|Xe máy lao ra nhanh|Quan sát hai bên và giảm tốc từ trước
+37|Xe đạp từ ngõ đi ra|Khu dân cư đông|Xe đạp đi ra thiếu quan sát|Giảm tốc sâu vì xe đạp khó kiểm soát
+38|Xe máy lách qua xe lớn|Có xe tải che khuất|Xe máy bất ngờ chui ra|Không đi sát xe lớn, giữ khoảng cách và giảm tốc
+39|Xe tải sang đường|Giao lộ rộng|Xe tải băng ngang|Giảm tốc và nhường vì xe lớn khó dừng
+40|Xe máy xuất hiện sau xe tải|Xe tải che khuất tầm nhìn|Xe máy bất ngờ đi ra phía trước|Rà phanh trước khi vượt xe tải, giữ khoảng cách
+41|Xe con rẽ trái nhanh|Giao lộ phía trước, xe có xu hướng tăng tốc|Xe con đánh lái rẽ trái với tốc độ cao|Giảm tốc, giữ khoảng cách và quan sát
+42|Xe máy rẽ trái|Phương tiện phía trước bật tín hiệu rẽ|Xe máy bắt đầu chuyển hướng sang trái|Giảm tốc, giữ khoảng cách và theo dõi hướng rẽ
+43|Xe tải tránh thi công|Khu vực có biển báo công trường|Xe tải chuyển hướng tránh vật cản|Giảm tốc, giữ khoảng cách và quan sát
+44|Xe con vượt ẩu|Đường hẹp, xe phía trước tăng tốc|Xe con lấn sang làn ngược chiều để vượt|Giảm tốc, giữ khoảng cách và giữ đúng phần đường
+45|Xe tải vượt|Xe tải phía sau có dấu hiệu tăng tốc|Xe tải lấn làn để vượt|Giảm tốc, giữ khoảng cách và quan sát
+46|Xe con xin vượt|Xe phía sau bật tín hiệu xin vượt|Xe tiến sát phía sau|Giảm tốc, giữ khoảng cách và quan sát gương
+47|Xe cứu thương|Nghe thấy tín hiệu còi ưu tiên|Xe cứu thương tiến đến gần|Giảm tốc và nhường đường theo quy định
+48|Xe chuyển làn|Xe phía trước đi sát vạch kẻ|Xe chuyển sang làn của bạn|Giảm tốc và giữ khoảng cách an toàn
+49|Xe tải chuyển làn|Xe lớn di chuyển gần làn|Xe lấn sang làn của bạn|Giảm tốc, giữ khoảng cách an toàn
+50|Xe tải cắt đầu|Xe lớn ở phía trước bên cạnh|Xe đột ngột chuyển hướng cắt ngang đầu xe|Giảm tốc, giữ khoảng cách an toàn
+51|Xe đi ngược chiều|Đường hai chiều không có dải phân cách|Xe đối diện lấn sang phần đường của bạn|Giảm tốc, giữ khoảng cách và đi sát bên phải
+52|Xe lùi trên cao tốc|Xe phía trước di chuyển bất thường|Xe bật đèn lùi và di chuyển ngược|Giảm tốc, giữ khoảng cách; chỉ dừng khi cần thiết
+53|Xe ngược chiều bị che khuất|Có xe lớn che khuất tầm nhìn phía trước|Xe đối diện bất ngờ xuất hiện|Giảm tốc, giữ khoảng cách và quan sát
+54|Xe tải nhập làn|Có làn đường nhập|Xe tải di chuyển vào làn chính|Giảm tốc, giữ khoảng cách an toàn
+55|Xe tải tránh vật cản|Có vật cản trên đường|Xe tải đánh lái tránh|Giảm tốc, giữ khoảng cách an toàn
+56|Xe con xin đường|Xe phía sau áp sát|Có tín hiệu xin đường|Giảm tốc, giữ khoảng cách và quan sát
+57|Đường đang thi công|Có biển báo công trường|Xuất hiện rào chắn hoặc vật cản|Giảm tốc, giữ khoảng cách và đi đúng hướng dẫn
+58|Đường thi công kéo dài|Công trường kéo dài|Xe phía trước di chuyển chậm|Giảm tốc và giữ khoảng cách
+59|Xe tải chuyển làn phía trước|Xe tải lớn phía trước|Xe chuyển sang làn khác|Giảm tốc và giữ khoảng cách
+60|Xe 16 chỗ vào làn|Xe lớn ở đường bên|Xe chuyển vào làn của bạn|Giảm tốc và giữ khoảng cách
+61|Xe con nhập làn|Đường nhập làn|Xe đi vào làn chính|Giảm tốc và giữ khoảng cách
+62|Xe đối diện nháy đèn|Xe đối diện có tín hiệu đèn|Đèn nháy liên tục|Giảm tốc, giữ khoảng cách và quan sát
+63|Bò qua đường|Khu vực nông thôn|Bò di chuyển qua đường|Giảm tốc và giữ khoảng cách an toàn
+64|Đường đèo núi|Đường quanh co, dốc|Xe đối diện xuất hiện|Giảm tốc và giữ khoảng cách
+65|Đường cong ban đêm|Tầm nhìn hạn chế|Không quan sát rõ phía trước|Giảm tốc, giữ khoảng cách và bật tín hiệu cảnh báo khi cần
+66|Xe tải làm rơi vật|Xe tải chở hàng|Vật rơi xuống đường|Giảm tốc và giữ khoảng cách
+67|Dê đứng ven đường|Khu vực nông thôn|Dê có thể lao ra|Giảm tốc và giữ khoảng cách
+68|Sương mù dày|Tầm nhìn bị hạn chế|Khó quan sát|Giảm tốc, giữ khoảng cách và bật tín hiệu cảnh báo
+69|Xe chạy nhanh trong đường cong|Đường cong nguy hiểm|Xe đối diện lao nhanh|Giảm tốc và giữ khoảng cách
+70|Đường cong ban ngày|Có biển cảnh báo|Tầm nhìn bị khuất|Giảm tốc và giữ khoảng cách
+71|Đường cong liên tiếp|Đường uốn lượn|Khó quan sát xa|Giảm tốc và giữ khoảng cách
+72|Sương mù|Tầm nhìn giảm|Không nhìn rõ|Giảm tốc và giữ khoảng cách
+73|Đường cong khuất|Có vật che tầm nhìn|Không thấy phía trước|Giảm tốc và giữ khoảng cách
+74|Xe đạp sang đường|Có xe đạp gần đường|Xe đạp đi xuống đường|Giảm tốc và giữ khoảng cách
+75|Trẻ em sang đường|Khu dân cư|Trẻ bước ra|Giảm tốc, giữ khoảng cách và nhường người đi bộ
+76|Trẻ chạy ra đường|Có trẻ gần đường|Trẻ chạy ra bất ngờ|Giảm tốc và giữ khoảng cách
+77|Xe con sang đường|Giao cắt|Xe băng ngang|Giảm tốc và giữ khoảng cách
+78|Xe máy vượt đèn|Giao lộ|Xe vượt đèn tín hiệu|Giảm tốc và giữ khoảng cách
+79|Xe máy từ nhánh ra|Có ngõ nhỏ|Xe đi ra|Giảm tốc và giữ khoảng cách
+80|Đường ổ gà|Mặt đường xấu|Xe phía trước né tránh|Giảm tốc và giữ khoảng cách
+81|Xe phía trước giảm tốc bất thường|Xe chạy không ổn định, có xu hướng chậm lại|Đèn phanh bật liên tục|Giảm tốc và quan sát tình huống phía trước
+82|Xe phía trước dừng đột ngột|Khoảng cách giữa các xe bị thu hẹp|Xe phía trước dừng lại|Giảm tốc kịp thời, giữ khoảng cách tránh va chạm
+83|Xe phía trước bật tín hiệu rẽ phải|Xe đi sát lề phải|Xe bật xi nhan phải và giảm tốc|Giảm tốc, giữ khoảng cách và quan sát hướng rẽ
+84|Xe phía trước bật tín hiệu rẽ trái|Xe có xu hướng dịch sang trái|Xe bật xi nhan trái|Giảm tốc và giữ khoảng cách
+85|Xe phía trước quay đầu|Xe giảm tốc gần điểm quay đầu|Xe đánh lái quay đầu|Giảm tốc, giữ khoảng cách và quan sát
+86|Xe taxi dừng đón khách|Taxi chạy chậm gần lề đường|Xe dừng lại đột ngột|Giảm tốc, giữ khoảng cách và quan sát người lên xuống
+87|Xe công nghệ dừng đột ngột|Xe di chuyển không ổn định|Xe dừng để đón trả khách|Giảm tốc và giữ khoảng cách
+88|Xe phía trước chuyển hướng liên tục|Xe không giữ làn ổn định|Xe đánh lái nhiều lần|Giảm tốc, giữ khoảng cách và quan sát
+89|Xe phía trước có dấu hiệu hỏng|Xe chạy chậm bất thường|Xe bật tín hiệu cảnh báo|Giảm tốc, giữ khoảng cách và quan sát
+90|Xe phía trước chở hàng cồng kềnh|Hàng hóa vượt quá kích thước|Hàng rung lắc|Giảm tốc và giữ khoảng cách
+91|Xe tải đổ dốc|Đường dốc dài|Xe tăng tốc nhanh|Giảm tốc và giữ khoảng cách
+92|Xe container quay đầu|Xe lớn ở khu vực quay đầu|Xe bắt đầu xoay đầu xe|Giảm tốc và giữ khoảng cách
+93|Xe phía trước phanh liên tục|Xe chạy không đều|Đèn phanh bật nhiều lần|Giảm tốc và giữ khoảng cách
+94|Xe phía trước tránh ổ gà|Đường xấu|Xe đánh lái tránh|Giảm tốc và giữ khoảng cách
+95|Xe phía trước bị che khuất|Có xe lớn chắn tầm nhìn|Không thấy rõ phía trước|Giảm tốc, giữ khoảng cách và quan sát
+96|Xe phía trước đi chậm|Tốc độ thấp bất thường|Xe giữ tốc độ thấp|Giảm tốc phù hợp, giữ khoảng cách
+97|Xe phía trước dừng tại vạch|Giao lộ có đèn tín hiệu|Xe dừng đúng vạch|Giảm tốc và dừng xe đúng quy định
+98|Xe phía trước vượt đèn vàng|Gần đèn tín hiệu|Xe tăng tốc vượt|Giảm tốc và giữ khoảng cách
+99|Xe phía trước chuyển làn không tín hiệu|Xe đi sát vạch|Xe chuyển làn đột ngột|Giảm tốc và giữ khoảng cách
+100|Xe phía trước lấn làn|Xe không giữ đúng phần đường|Xe lấn sang làn khác|Giảm tốc và giữ khoảng cách
+101|Xe phía trước chở vật liệu rơi|Xe chở hàng rời|Vật liệu rơi xuống|Giảm tốc và giữ khoảng cách
+102|Xe phía trước quay đầu sai|Không đúng nơi quay đầu|Xe quay đầu đột ngột|Giảm tốc và giữ khoảng cách
+103|Xe phía trước dừng giữa đường|Xe không vào lề|Xe dừng đột ngột|Giảm tốc và giữ khoảng cách
+104|Xe phía trước có người xuống xe|Xe dừng|Cửa mở, người bước xuống|Giảm tốc và giữ khoảng cách
+105|Xe phía trước có trẻ em|Có ghế trẻ em hoặc hành khách|Trẻ có thể xuống xe|Giảm tốc và giữ khoảng cách
+106|Xe phía trước rẽ vào ngõ|Có ngõ nhỏ|Xe giảm tốc và rẽ|Giảm tốc và giữ khoảng cách
+107|Xe phía trước tránh người đi bộ|Có người gần đường|Xe phanh|Giảm tốc, giữ khoảng cách và nhường người đi bộ
+108|Xe phía trước tránh xe khác|Giao thông đông|Xe đánh lái|Giảm tốc và giữ khoảng cách
+109|Xe phía trước bị ùn tắc|Xe đông dần|Xe dừng hàng loạt|Giảm tốc và giữ khoảng cách
+110|Xe phía trước đi vào đường hẹp|Đường nhỏ lại|Xe giảm tốc|Giảm tốc và giữ khoảng cách
+111|Xe phía trước qua cầu hẹp|Cầu nhỏ|Xe đi chậm|Giảm tốc và giữ khoảng cách
+112|Xe phía trước qua đường trơn|Mặt đường ướt|Xe giảm tốc|Giảm tốc và giữ khoảng cách
+113|Xe phía trước vào khúc cua|Đường cong|Xe đánh lái|Giảm tốc và giữ khoảng cách
+114|Xe phía trước bị che khuất bởi sương|Tầm nhìn hạn chế|Không thấy rõ|Giảm tốc, giữ khoảng cách và bật tín hiệu cảnh báo
+115|Xe phía trước đi ban đêm|Ánh sáng yếu|Tầm nhìn kém|Giảm tốc và giữ khoảng cách
+116|Xe phía trước bật đèn pha|Bị chói mắt|Ánh sáng mạnh|Giảm tốc và giữ khoảng cách
+117|Xe phía trước đi chậm bất thường|Không rõ nguyên nhân|Xe giảm tốc|Giảm tốc và giữ khoảng cách
+118|Xe phía trước tránh chướng ngại vật|Có vật trên đường|Xe đánh lái|Giảm tốc và giữ khoảng cách
+119|Xe phía trước vào khu dân cư|Có biển báo|Xe giảm tốc|Giảm tốc và giữ khoảng cách
+120|Xe phía trước qua trường học|Có biển cảnh báo|Có học sinh|Giảm tốc, giữ khoảng cách và nhường người đi bộ
+`;
+const bank=raw.trim().split('\n').map(line=>{const p=line.split('|');return {id:+p[0],name:p[1],cue:p[2],hazard:p[3],action:p[4]};});
+let questions=[],idx=0,correct=0,answered=false,exam=false,practiceIndex=0,scoreParts=0;
+const prompts=[
+ {key:'name',label:'Nhận biết tên tình huống',field:'name',make:d=>d.name,explain:d=>'Tên tình huống trong danh mục: '+d.name+'.'},
+ {key:'cue',label:'Dấu hiệu nhận biết gián tiếp',field:'cue',make:d=>d.cue,explain:d=>'Dấu hiệu gián tiếp: '+d.cue+'.'},
+ {key:'hazard',label:'Dấu hiệu trực tiếp / diễn biến nguy hiểm',field:'hazard',make:d=>d.hazard,explain:d=>'Diễn biến nguy hiểm: '+d.hazard+'.'},
+ {key:'action',label:'Phương án xử lý an toàn',field:'action',make:d=>d.action,explain:d=>'Cách xử lý theo danh mục: '+d.action+'.'}
+];
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function startExam(){exam=true;const chosen=shuffle(bank).slice(0,10);questions=chosen.flatMap(d=>prompts.map(p=>({d,p})));begin()}
+function startPractice(){exam=false;questions=shuffle(bank).flatMap(d=>prompts.map(p=>({d,p})));begin()}
+function begin(){idx=0;correct=0;scoreParts=0;answered=false;document.getElementById('home').classList.add('hide');document.getElementById('result').classList.add('hide');document.getElementById('quiz').classList.remove('hide');document.getElementById('modeLabel').textContent=exam?'THI THỬ • 10 TÌNH HUỐNG':'ÔN TẬP • 120 TÌNH HUỐNG';render()}
+function render(){answered=false;const item=questions[idx],{d,p}=item;document.getElementById('counter').textContent=(idx+1)+' / '+questions.length;document.getElementById('progress').style.width=(idx/questions.length*100)+'%';document.getElementById('scenarioTag').textContent='Tình huống '+d.id+' • '+d.name;document.getElementById('question').textContent=p.label+': '+(p.key==='name'?'Chọn tên phù hợp với mô tả sau.':p.key==='cue'?'Đâu là dấu hiệu cảnh báo ban đầu?':p.key==='hazard'?'Diễn biến nguy hiểm nào có thể xảy ra?':'Bạn nên xử lý thế nào?');const correctVal=p.make(d);const distractors=shuffle(bank.filter(x=>x.id!==d.id).map(x=>p.make(x)).filter(x=>x!==correctVal)).slice(0,3);const opts=shuffle([correctVal,...distractors]);const box=document.getElementById('options');box.innerHTML='';opts.forEach(v=>{const b=document.createElement('button');b.className='opt';b.textContent=v;b.onclick=()=>choose(b,v,correctVal,p,d);box.appendChild(b)});document.getElementById('feedback').className='feedback hide';document.getElementById('next').disabled=true;document.getElementById('next').textContent=idx===questions.length-1?'Xem kết quả':'Câu tiếp theo'}
+function choose(btn,v,correctVal,p,d){if(answered)return;answered=true;const good=v===correctVal;if(good){correct++;scoreParts++}document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.textContent===correctVal)b.classList.add('correct');else if(b===btn)b.classList.add('wrong')});const f=document.getElementById('feedback');f.className='feedback '+(good?'good':'bad');f.textContent=(good?'Chính xác. ':'Chưa đúng. ')+p.explain(d);document.getElementById('next').disabled=false}
+function nextQuestion(){if(!answered)return;idx++;if(idx<questions.length)render();else finish()}
+function finish(){document.getElementById('quiz').classList.add('hide');document.getElementById('result').classList.remove('hide');document.getElementById('progress').style.width='100%';if(exam){const val=(correct/40*10).toFixed(1);document.getElementById('resultTitle').textContent='Kết quả thi thử';document.getElementById('score').textContent=val+'/10 điểm';document.getElementById('resultText').textContent='Bạn trả lời đúng '+correct+'/40 ý. '+(val>=5?'Đạt mức 5,0/10 theo mốc tham khảo của bài kiểm tra đào tạo.':'Chưa đạt mốc 5,0/10. Hãy ôn lại các tình huống sai rồi thử lại.')}else{document.getElementById('resultTitle').textContent='Hoàn thành lượt ôn tập';document.getElementById('score').textContent=correct+'/'+questions.length+' ý đúng';document.getElementById('resultText').textContent='Bạn đã đi qua toàn bộ danh mục 120 tình huống với 4 nội dung mỗi tình huống.'}}
+function goHome(){document.getElementById('quiz').classList.add('hide');document.getElementById('result').classList.add('hide');document.getElementById('home').classList.remove('hide')}
+</script></body></html>
